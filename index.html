@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QuoteMate — Supplier Quotation Comparison</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+  <header class="topbar no-print">
+    <div>
+      <h1>QuoteMate</h1>
+      <p class="subtitle">AI-free procurement math • Powered by Claude via MCP</p>
+    </div>
+    <button class="btn" onclick="refreshAll()">Refresh Data</button>
+  </header>
+
+  <main class="container">
+    <section class="card no-print">
+      <div class="row-between">
+        <div>
+          <label class="label">Select RFQ</label>
+          <select id="rfqSelect" onchange="loadQuotes()"></select>
+        </div>
+        <div id="winnerBadge" class="winner-badge"></div>
+      </div>
+    </section>
+
+    <section class="card no-print">
+      <h2>Side-by-Side Landed Cost Comparison</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Supplier</th>
+              <th>Unit Price</th>
+              <th>Delivery</th>
+              <th>GST %</th>
+              <th>Landed Cost</th>
+              <th>Terms / Warranty</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="quotesBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="poSection" class="card hidden">
+      <div class="row-between no-print">
+        <h2>Draft Purchase Order</h2>
+        <button class="btn btn-primary" onclick="window.print()">Print / Save PDF</button>
+      </div>
+      <div id="poContent"></div>
+    </section>
+  </main>
+
+  <div id="editModal" class="modal hidden no-print">
+    <div class="modal-box">
+      <h3>Edit Quote — <span id="editSupplierTitle"></span></h3>
+      <input type="hidden" id="editId" />
+      <label>Unit Price (₹)<input type="number" id="editUnitPrice" /></label>
+      <label>Delivery Charge (₹)<input type="number" id="editDelivery" /></label>
+      <label>Other Charges (₹)<input type="number" id="editOther" /></label>
+      <label>GST (%)<input type="number" id="editGst" /></label>
+      <label>Payment Terms<input type="text" id="editPayment" /></label>
+      <label>Delivery Timeline<input type="text" id="editTimeline" /></label>
+      <label>Warranty<input type="text" id="editWarranty" /></label>
+      <div class="modal-actions">
+        <button class="btn" onclick="closeModal()">Cancel</button>
+        <button class="btn btn-primary" onclick="saveEdit()">Save & Recalculate</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
